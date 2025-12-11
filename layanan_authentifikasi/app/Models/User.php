@@ -9,12 +9,13 @@ use Illuminate\Notifications\Notifiable;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Laravel\Sanctum\HasApiTokens;
 use App\Traits\HasAuditFields;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasUuids, SoftDeletes, HasAuditFields;
+    use HasFactory, Notifiable, HasUuids, SoftDeletes, HasAuditFields, HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
